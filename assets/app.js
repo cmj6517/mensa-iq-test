@@ -225,8 +225,8 @@
     });
     var acc = correct / total;
     var avgMs = totalMs / total;
-    var est = 82 + acc * 58 - Math.max(0, (avgMs - 45000) / 1000) * 1.1;
-    est = Math.round(Math.max(70, Math.min(145, est)));
+    var est = 70 + acc * 56 - Math.max(0, (avgMs - 45000) / 1000) * 1.1;
+    est = Math.round(Math.max(70, Math.min(140, est)));
     return {
       at: new Date().toISOString(),
       mode: state.mode,
