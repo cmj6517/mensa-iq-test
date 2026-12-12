@@ -1,0 +1,12 @@
+{
+  "name": "mensa-iq-test",
+  "version": "1.0.0",
+  "private": true,
+  "description": "IQ LAB — 멘사 스타일 추리 테스트 (5대 인지 영역 · 절차적 문제 생성 · 약점 분석 · 이메일 리포트)",
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "nodemailer": "^6.9.16"
+  }
+}

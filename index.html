@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IQ LAB · 멘사 스타일 추리 테스트 (연습용)</title>
+<meta name="description" content="도형 행렬·공간 변환·수열·논리·관계 유추 5개 영역을 매번 새 문제로 풀고 약점을 분석하는 연습용 추리 테스트. 결과 리포트를 이메일로 받아보세요.">
+<meta name="theme-color" content="#4f46e5">
+<meta property="og:title" content="IQ LAB · 멘사 스타일 추리 테스트">
+<meta property="og:description" content="5대 인지 영역 · 15문항 · 매 응시 새 문제 · 약점 집중 진단 · 이메일 리포트">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234f46e5'/%3E%3Cpath d='M32 12l5.6 14.4L52 32l-14.4 5.6L32 52l-5.6-14.4L12 32l14.4-5.6z' fill='white'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="/">
+      <span class="brand-mark">✦</span>
+      <span class="brand-text">
+        <strong>IQ LAB</strong>
+        <small>멘사 스타일 추리 테스트</small>
+      </span>
+    </a>
+    <span class="badge">연습용 · 공식 멘사 검사 아님</span>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ================================================================ 인트로 -->
+  <section id="screen-intro" class="screen">
+    <div class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">MENSA-STYLE REASONING · PRACTICE</span>
+        <h1>당신의 추리는<br>어디에서 무너지는가</h1>
+        <p class="lede">도형 행렬, 공간 변환, 수열, 연역 논리, 관계 유추 — 5개 영역을 <b>매 응시마다 새로 생성되는 문제</b>로 풀고, 어느 영역이 왜 약한지 찾아냅니다. 결과 리포트는 이메일로 받아볼 수 있습니다.</p>
+        <ul class="chips">
+          <li>5대 인지 영역</li>
+          <li>15문항 · 약 8분</li>
+          <li>매번 새 문제</li>
+          <li>문항별 해설</li>
+          <li>약점 집중 진단</li>
+        </ul>
+
+        <div class="steps">
+          <div class="step">
+            <div class="step-no">STEP 01</div>
+            <h3>응시</h3>
+            <p>이메일만 입력하면 바로 시작합니다. 문항마다 풀이 시간이 자동으로 기록됩니다.</p>
+          </div>
+          <div class="step">
+            <div class="step-no">STEP 02</div>
+            <h3>채점 · 분석</h3>
+            <p>영역별 정답률과 평균 풀이 시간을 레이더 차트와 바 차트로 정리합니다.</p>
+          </div>
+          <div class="step">
+            <div class="step-no">STEP 03</div>
+            <h3>약점 리포트</h3>
+            <p>가장 약한 1~2개 영역을 골라 “왜 약한지 · 무엇을 먼저 볼지”를 안내합니다.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <div class="card start-card">
+          <h2>시작하기</h2>
+
+          <label for="emailInput">이메일 <span class="req">필수</span></label>
+          <input id="emailInput" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com">
+          <p class="field-error" id="emailError" hidden></p>
+
+          <label for="nameInput">이름 / 닉네임 <span class="opt">선택</span></label>
+          <input id="nameInput" type="text" maxlength="24" autocomplete="name" placeholder="리포트에 표시됩니다">
+
+          <div class="mode-label">테스트 구성</div>
+          <div class="mode-btns" id="modeBtns">
+            <button type="button" data-mode="full">정식 15문항</button>
+            <button type="button" data-mode="quick">빠른 10문항</button>
+          </div>
+          <p class="mode-hint" id="modeHint"></p>
+
+          <button class="btn btn-primary btn-block" id="startBtn" type="button">테스트 시작</button>
+
+          <div class="prev-box" id="introPrev" hidden></div>
+
+          <p class="privacy">입력한 이메일은 <b>응시 이력 저장(이 브라우저)</b>과 <b>결과 리포트 발송</b>에만 사용합니다. 다른 곳에 공개하지 않습니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================ 시험 -->
+  <section id="screen-test" class="screen" hidden>
+    <div class="test-top">
+      <div class="test-meta" id="qIndex">1 / 15</div>
+      <div class="test-progress"><span id="qProgressBar"></span></div>
+      <div class="test-timer">⏱ <span id="qTimer">0:00</span></div>
+    </div>
+
+    <div class="card q-card">
+      <span class="q-domain" id="qDomain"></span>
+      <p class="q-stem" id="qStem"></p>
+      <div class="q-visual" id="qVisual"></div>
+      <div class="opts" id="qOptions"></div>
+      <div class="q-foot">
+        <span class="q-hint">번호 키 1~4로 선택 · Enter로 다음</span>
+        <button class="btn btn-primary" id="nextBtn" type="button" disabled>다음 문항</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================ 결과 -->
+  <section id="screen-result" class="screen" hidden>
+    <div id="resultRoot"></div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p>IQ LAB · 연습용 추리 테스트. 공식 멘사(Mensa) 검사나 지능검사가 아닙니다.</p>
+    <p>결과는 이 브라우저에 저장되며, 이메일 리포트는 입력한 주소로만 발송됩니다.</p>
+  </div>
+</footer>
+
+<!-- 이메일 리포트 미리보기 -->
+<div class="modal" id="modal" hidden>
+  <div class="modal-panel" role="dialog" aria-modal="true" aria-label="이메일 리포트 미리보기">
+    <div class="modal-head">
+      <h2>이메일 리포트 미리보기</h2>
+      <button type="button" id="modalClose" aria-label="닫기">✕</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-foot">
+      <button type="button" id="copyReportBtn">텍스트로 복사</button>
+      <button type="button" id="printReportBtn">인쇄 / PDF</button>
+      <button type="button" data-close="1">닫기</button>
+    </div>
+  </div>
+</div>
+
+<script src="/assets/engine.js"></script>
+<script src="/assets/app.js"></script>
+</body>
+</html>
