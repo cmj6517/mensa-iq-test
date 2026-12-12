@@ -110,7 +110,7 @@ main { position: relative; z-index: 1; padding: 40px 0 64px; }
 .start-card h2 { font-size: 19px; margin-bottom: 16px; }
 .start-card label { display: block; font-size: 13px; font-weight: 700; margin: 12px 0 6px; color: var(--ink-soft); }
 .start-card label .req { color: var(--primary); font-weight: 700; font-size: 11px; margin-left: 4px; }
-.start-card label .opt { color: #94a3b8; font-weight: 500; font-size: 11px; margin-left: 4px; }
+.start-card label .label-hint { color: #94a3b8; font-weight: 500; font-size: 11px; margin-left: 4px; }
 .start-card input {
   width: 100%; padding: 12px 14px; border-radius: 11px; border: 1px solid #dfe3ee;
   font-size: 15px; font-family: inherit; color: var(--ink); background: #fbfcff;
