@@ -105,7 +105,7 @@
   }
   function specLabel(s) {
     return SHAPE_KO[s.shape] + ' ' + s.count + '개 · ' + FILL_KO[s.fill] + ' · ' + SIZE_KO[s.size] +
-      (s.rot ? ' · ' + s.rot + '도 회전' : '');
+      ' · ' + (COLOR_KO[s.color] || '') + (s.rot ? ' · ' + s.rot + '도 회전' : '');
   }
   /* 한국어 조사 처리 (받침 유무) */
   function hasJong(word) {
@@ -390,13 +390,13 @@
         if (!xor.cells.length) continue;
         if (figSig(xor) === figSig(or)) continue;
         if (and.cells.length && figSig(and) === figSig(xor)) continue;
-        var opts = [opt(gridFigure(xor, '정답'), '정답', true, figSig(xor))];
+        var opts = [opt(gridFigure(xor, '보기'), '도형 보기', true, figSig(xor))];
         var cands = [or, and, A, B].filter(function (f) {
           if (!f.cells.length) return false;
           var s = figSig(f);
           return s !== figSig(xor) && !opts.some(function (o) { return o.sig === s; });
         });
-        cands.forEach(function (f) { opts.push(opt(gridFigure(f, '오답'), '오답', false, figSig(f))); });
+        cands.forEach(function (f) { opts.push(opt(gridFigure(f, '보기'), '도형 보기', false, figSig(f))); });
         if (opts.length < 4) continue;
         opts = opts.slice(0, 4);
         opts = shuffle(opts);
@@ -425,7 +425,7 @@
       var ans = isRot ? tfRotate(A2, times) : tfMirrorX(A2);
       if (figSig(ans) === figSig(A2)) continue;
 
-      var opts2 = [opt(gridFigure(ans, '정답'), '정답', true, figSig(ans))];
+      var opts2 = [opt(gridFigure(ans, '보기'), '도형 보기', true, figSig(ans))];
       var distrPool = isRot
         ? [A2, tfRotate(A2, 2), tfRotate(A2, 3), tfMirrorX(A2), tfMirrorY(A2)]
         : [A2, tfRotate(A2, 1), tfRotate(A2, 2), tfRotate(A2, 3), tfMirrorY(A2)];
@@ -433,7 +433,7 @@
         if (opts2.length >= 4) return;
         var s = figSig(f);
         if (opts2.some(function (o) { return o.sig === s; })) return;
-        opts2.push(opt(gridFigure(f, '오답'), '오답', false, s));
+        opts2.push(opt(gridFigure(f, '보기'), '도형 보기', false, s));
       });
       if (opts2.length < 4) continue;
       opts2 = shuffle(opts2);

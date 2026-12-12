@@ -299,27 +299,33 @@
     if (!worst) return out;
     var slowest = stats.slice().sort(function (a, b) { return b.avgSec - a.avgSec; })[0];
     var lowReason = worst.accuracy <= Math.min(overallAcc, 0.8) ? 'accuracy' : 'speed';
-    out.push(makeWeak(worst, lowReason === 'accuracy' && worst.accuracy < 1 ? 'accuracy' : 'speed'));
+    out.push(makeWeak(worst, lowReason === 'accuracy' && worst.accuracy < 1 ? 'accuracy' : 'speed', 1));
     if (sorted[1] && sorted[1].accuracy < 1 && sorted[1].accuracy <= overallAcc) {
-      out.push(makeWeak(sorted[1], 'accuracy'));
+      out.push(makeWeak(sorted[1], 'accuracy', 2));
     }
     if (slowest && slowest.avgSec >= 55 && slowest.key !== out[0].key) {
-      out.push(makeWeak(slowest, 'speed'));
+      out.push(makeWeak(slowest, 'speed', 2));
     }
     return out.slice(0, 2);
   }
-  function makeWeak(st, reason) {
+  function makeWeak(st, reason, rank) {
     var c = COACH[st.key] || { why: '', how: '' };
     var accPct = Math.round(st.accuracy * 100);
+    var head;
+    if (reason === 'accuracy') {
+      head = rank === 1
+        ? st.name + ' 정답률 ' + accPct + '% — 가장 먼저 보완할 영역'
+        : st.name + ' 정답률 ' + accPct + '% — 함께 보완할 두 번째 영역';
+    } else {
+      head = st.name + ' 평균 ' + st.avgSec + '초 — 정확해도 시간이 걸리는 영역';
+    }
     return {
       key: st.key,
       name: st.name,
       reason: reason,
       accuracy: st.accuracy,
       avgSec: st.avgSec,
-      headline: reason === 'accuracy'
-        ? st.name + ' 정답률 ' + accPct + '% — 가장 먼저 보완할 영역'
-        : st.name + ' 평균 ' + st.avgSec + '초 — 정확하지만 시간이 걸리는 영역',
+      headline: head,
       why: c.why,
       how: c.how,
       data: '정답 ' + st.correct + '/' + st.total + ' · 평균 ' + st.avgSec + '초'
@@ -355,7 +361,7 @@
 
   function radarSvg(stats) {
     var n = stats.length;
-    var cx = 170, cy = 158, R = 108;
+    var cx = 200, cy = 166, R = 104;
     var pt = function (i, val) {
       var a = (-90 + i * 360 / n) * Math.PI / 180;
       return [cx + Math.cos(a) * R * val, cy + Math.sin(a) * R * val];
@@ -373,22 +379,22 @@
     var poly = [];
     var dots = '';
     stats.forEach(function (s, i) {
-      var v = Math.max(0.04, s.accuracy);
-      if (s.accuracy === 0) v = 0.02;
+      var v = Math.max(s.accuracy, 0.02);
       var p = pt(i, v);
       poly.push(p.map(function (x) { return x.toFixed(1); }).join(','));
       dots += '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="4" fill="#fff" stroke="' + s.color + '" stroke-width="2.5"/>';
     });
     var labels = stats.map(function (s, i) {
       var a = (-90 + i * 360 / n) * Math.PI / 180;
-      var lx = cx + Math.cos(a) * (R + 32), ly = cy + Math.sin(a) * (R + 30);
-      var anchor = Math.abs(Math.cos(a)) < 0.25 ? 'middle' : (Math.cos(a) > 0 ? 'start' : 'end');
-      return '<text x="' + lx.toFixed(1) + '" y="' + ly.toFixed(1) + '" text-anchor="' + anchor +
+      var cosA = Math.cos(a), sinA = Math.sin(a);
+      var lx = cx + cosA * (R + 22), ly = cy + sinA * (R + 20);
+      var anchor = Math.abs(cosA) < 0.3 ? 'middle' : (cosA > 0 ? 'start' : 'end');
+      return '<text x="' + lx.toFixed(1) + '" y="' + (ly + (sinA < -0.5 ? -6 : 4)).toFixed(1) + '" text-anchor="' + anchor +
         '" class="radar-label" fill="' + s.color + '">' + esc(s.short) + '</text>' +
-        '<text x="' + lx.toFixed(1) + '" y="' + (ly + 14).toFixed(1) + '" text-anchor="' + anchor +
+        '<text x="' + lx.toFixed(1) + '" y="' + (ly + (sinA < -0.5 ? 10 : 19)).toFixed(1) + '" text-anchor="' + anchor +
         '" class="radar-val">' + Math.round(s.accuracy * 100) + '%</text>';
     }).join('');
-    return '<svg class="radar" viewBox="0 0 340 330" role="img" aria-label="영역별 정답률 레이더 차트">' +
+    return '<svg class="radar" viewBox="0 0 400 340" role="img" aria-label="영역별 정답률 레이더 차트">' +
       rings + spokes +
       '<polygon points="' + poly.join(' ') + '" fill="rgba(79,70,229,0.16)" stroke="#4f46e5" stroke-width="2"/>' +
       dots + labels + '</svg>';
